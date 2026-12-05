@@ -85,7 +85,7 @@ const NONE: &[&str] = &[];
 //     here. Marks as in docs/s25.md: [F] read from the source named, [I] inferred, [U] unknown until a phone shows it.
 // Match strings: the model prefixes and codenames are the phone gates' (scripts/port/verify-host.sh, docs/a56-oneos-fork.md);
 // a SoC or platform match alone means "this SoC's entry" (the S24 and S24+ on SM8650 get the S24 Ultra's: pen=auto finds no pen there).
-static TABLE: [HostDevice; 10] = [
+static TABLE: [HostDevice; 11] = [
     // The home device. [F] SM-S928*, e3q, SM8650 (verify-host.sh, the OneOS fork's gate); platform pineapple [F] (the
     // stock device tree, qcom/pineapple-v2.dts, docs/hardware.md). Defaults: pen=auto, encoder=auto (below).
     // The model prefix takes every S24 Ultra model number (docs/hardware.md 7h, "The S24 Ultra's models"; the record
@@ -242,7 +242,18 @@ static TABLE: [HostDevice; 10] = [
         config: &["panel-fallback=1080x2340@120"],
         env: &["ONEIOS_BRIGHT_MAX=2300", "ONEIOS_THERMAL_SOC_TRIPS=1", "ONEIOS_THERMAL_SOC_SAMPLES=3"],
         takeover: false,
+    },    HostDevice {
+        name: "galaxy-s25-fe",
+        label: "Galaxy S25 FE (SM-S731, s5e9945)",
+        models: &["SM-S731"],
+        devices: &["r13s"],
+        socs: &["s5e9945"],
+        platforms: &["s5e9945", "erd9945"],
+        config: &["gpu=2d", "panel-fallback=1080x2340@120"],
+        env: NONE,
+        takeover: false,
     },
+
     // Galaxy S26 (base model, Exynos 2600 / s5e9965, m1s; burugou05-wq/OneiOS e85405f1). No KGSL on Exynos
     // (Xclipse 960 on amdgpu), so gpu=2d and FHD+ 1080x2340@120 panel fallback until an m1s unit is captured and verified.
     HostDevice {
