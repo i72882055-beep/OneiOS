@@ -70,6 +70,24 @@
     },
     {
       "devices": [
+        "r13s"
+      ],
+      "label": "Galaxy S25 FE (SM-S731, s5e9945)",
+      "models": [
+        "SM-S731"
+      ],
+      "name": "galaxy-s25-fe",
+      "platforms": [
+        "s5e9945",
+        "erd9945"
+      ],
+      "socs": [
+        "s5e9945"
+      ],
+      "takeover": false
+    },
+    {
+      "devices": [
         "m3q"
       ],
       "label": "Galaxy S26 Ultra (SM-S948, SM8850)",
